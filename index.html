@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lumora — Sign In &amp; Register</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Animated Background -->
+  <div class="bg-scene" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="orb orb-4"></div>
+    <div class="grid-overlay"></div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+    <span class="toast-icon" id="toast-icon"></span>
+    <span class="toast-message" id="toast-message"></span>
+  </div>
+
+  <main class="auth-wrapper">
+    <section class="glass-card" id="glass-card" aria-label="Authentication">
+      <div class="card-glow" aria-hidden="true"></div>
+
+      <!-- Brand Header -->
+      <header class="brand-header">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M16 3L27 9.5V22.5L16 29L5 22.5V9.5L16 3Z"
+              stroke="url(#logoGrad)"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <circle cx="16" cy="16" r="5" fill="url(#logoGrad)" />
+            <defs>
+              <linearGradient id="logoGrad" x1="5" y1="3" x2="27" y2="29" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#38BDF8" />
+                <stop offset="0.5" stop-color="#A855F7" />
+                <stop offset="1" stop-color="#EC4899" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <h1 class="brand-title" id="auth-heading">Welcome back</h1>
+        <p class="brand-subtitle" id="auth-subtitle">
+          Sign in to continue to your workspace
+        </p>
+      </header>
+
+      <!-- Mode Switcher (Sign In / Register) -->
+      <div class="tab-switcher" role="tablist" aria-label="Authentication mode">
+        <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>
+        <button
+          type="button"
+          role="tab"
+          id="tab-login"
+          class="tab-btn active"
+          aria-selected="true"
+          aria-controls="panel-login"
+          data-mode="login"
+        >
+          Sign In
+        </button>
+        <button
+          type="button"
+          role="tab"
+          id="tab-register"
+          class="tab-btn"
+          aria-selected="false"
+          aria-controls="panel-register"
+          data-mode="register"
+        >
+          Create Account
+        </button>
+      </div>
+
+      <!-- Forms Container -->
+      <div class="forms-container">
+        <!-- LOGIN FORM -->
+        <form
+          id="panel-login"
+          class="auth-form active"
+          role="tabpanel"
+          aria-labelledby="tab-login"
+          novalidate
+        >
+          <div class="input-group">
+            <label for="login-email" class="input-label">Email address</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="5" width="18" height="14" rx="3" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="login-email"
+                name="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <span class="error-msg" id="login-email-error" aria-live="polite"></span>
+          </div>
+
+          <div class="input-group">
+            <div class="label-row">
+              <label for="login-password" class="input-label">Password</label>
+              <button type="button" class="text-link" id="forgot-password-btn">
+                Forgot password?
+              </button>
+            </div>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="5" y="11" width="14" height="10" rx="2.5" />
+                  <path d="M8 11V7a4 4 0 118 0v4" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="login-password"
+                name="password"
+                placeholder="Enter your password"
+                autocomplete="current-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                aria-label="Show password"
+                aria-pressed="false"
+                data-target="login-password"
+              >
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 3l18 18" />
+                  <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+                  <path d="M9.4 5.2A10.4 10.4 0 0112 5c6.5 0 10 7 10 7a17.5 17.5 0 01-3.2 4.3" />
+                  <path d="M6.6 6.6A17.7 17.7 0 002 12s3.5 7 10 7a10.4 10.4 0 004.2-.9" />
+                </svg>
+              </button>
+            </div>
+            <span class="error-msg" id="login-password-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="remember-me" name="remember" />
+              <span class="custom-checkbox" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span>Keep me signed in</span>
+            </label>
+          </div>
+
+          <button type="submit" class="submit-btn" id="login-submit">
+            <span class="btn-text">Sign In</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form
+          id="panel-register"
+          class="auth-form"
+          role="tabpanel"
+          aria-labelledby="tab-register"
+          hidden
+          novalidate
+        >
+          <div class="input-group">
+            <label for="reg-name" class="input-label">Full name</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <circle cx="12" cy="8" r="4" />
+                  <path d="M4 20c0-3.8 3.6-6.5 8-6.5s8 2.7 8 6.5" stroke-linecap="round" />
+                </svg>
+              </span>
+              <input
+                type="text"
+                id="reg-name"
+                name="name"
+                placeholder="Alex Morgan"
+                autocomplete="name"
+                required
+              />
+            </div>
+            <span class="error-msg" id="reg-name-error" aria-live="polite"></span>
+          </div>
+
+          <div class="input-group">
+            <label for="reg-email" class="input-label">Email address</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="5" width="18" height="14" rx="3" />
+                  <path d="M3 7l9 6 9-6" />
+                </svg>
+              </span>
+              <input
+                type="email"
+                id="reg-email"
+                name="email"
+                placeholder="alex@example.com"
+                autocomplete="email"
+                required
+              />
+            </div>
+            <span class="error-msg" id="reg-email-error" aria-live="polite"></span>
+          </div>
+
+          <div class="input-group">
+            <label for="reg-password" class="input-label">Password</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="5" y="11" width="14" height="10" rx="2.5" />
+                  <path d="M8 11V7a4 4 0 118 0v4" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="reg-password"
+                name="password"
+                placeholder="Create a strong password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                aria-label="Show password"
+                aria-pressed="false"
+                data-target="reg-password"
+              >
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 3l18 18" />
+                  <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+                  <path d="M9.4 5.2A10.4 10.4 0 0112 5c6.5 0 10 7 10 7a17.5 17.5 0 01-3.2 4.3" />
+                  <path d="M6.6 6.6A17.7 17.7 0 002 12s3.5 7 10 7a10.4 10.4 0 004.2-.9" />
+                </svg>
+              </button>
+            </div>
+            <!-- Password Strength Meter -->
+            <div class="strength-meter" id="strength-meter" aria-hidden="true">
+              <div class="strength-bars">
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+                <span class="strength-bar"></span>
+              </div>
+              <span class="strength-text" id="strength-text"></span>
+            </div>
+            <span class="error-msg" id="reg-password-error" aria-live="polite"></span>
+          </div>
+
+          <div class="input-group">
+            <label for="reg-confirm" class="input-label">Confirm password</label>
+            <div class="input-wrapper">
+              <span class="input-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M12 3l7 3.5v5c0 4.5-3 8.3-7 9.5-4-1.2-7-5-7-9.5v-5L12 3z" />
+                  <path d="M9.5 12.2l1.8 1.8 3.5-3.8" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <input
+                type="password"
+                id="reg-confirm"
+                name="confirmPassword"
+                placeholder="Repeat your password"
+                autocomplete="new-password"
+                required
+              />
+              <button
+                type="button"
+                class="toggle-password"
+                aria-label="Show password"
+                aria-pressed="false"
+                data-target="reg-confirm"
+              >
+                <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" />
+                  <circle cx="12" cy="12" r="3" />
+                </svg>
+                <svg class="eye-closed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 3l18 18" />
+                  <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+                  <path d="M9.4 5.2A10.4 10.4 0 0112 5c6.5 0 10 7 10 7a17.5 17.5 0 01-3.2 4.3" />
+                  <path d="M6.6 6.6A17.7 17.7 0 002 12s3.5 7 10 7a10.4 10.4 0 004.2-.9" />
+                </svg>
+              </button>
+            </div>
+            <span class="error-msg" id="reg-confirm-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-options">
+            <label class="checkbox-label">
+              <input type="checkbox" id="accept-terms" name="terms" required />
+              <span class="custom-checkbox" aria-hidden="true">
+                <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2">
+                  <path d="M3.5 8.5L6.5 11.5L12.5 4.5" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </span>
+              <span>
+                I agree to the <a href="#terms" class="inline-link">Terms</a> &amp;
+                <a href="#privacy" class="inline-link">Privacy Policy</a>
+              </span>
+            </label>
+            <span class="error-msg" id="reg-terms-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="submit-btn" id="reg-submit">
+            <span class="btn-text">Create Account</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Social Auth Divider -->
+      <div class="divider">
+        <span>or continue with</span>
+      </div>
+
+      <div class="social-grid">
+        <button type="button" class="social-btn" data-provider="Google" aria-label="Continue with Google">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              fill="#EA4335"
+              d="M12 10.2v3.9h5.4c-.2 1.3-1.5 3.7-5.4 3.7-3.2 0-5.9-2.7-5.9-6s2.7-6 5.9-6c1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.2 14.6 2.3 12 2.3 6.7 2.3 2.4 6.6 2.4 11.9S6.7 21.5 12 21.5c6.9 0 9.6-4.8 9.6-7.3 0-.5-.1-.9-.1-1.3H12z"
+            />
+            <path
+              fill="#34A853"
+              d="M3.5 7.4l3.2 2.3c.9-2.2 3-3.9 5.3-3.9 1.9 0 3.1.8 3.8 1.5l2.6-2.5C16.7 3.2 14.6 2.3 12 2.3c-3.7 0-6.9 2.1-8.5 5.1z"
+            />
+            <path
+              fill="#FBBC05"
+              d="M12 21.5c2.5 0 4.7-.8 6.3-2.3l-2.9-2.4c-.8.6-1.9 1-3.4 1-2.5 0-4.7-1.7-5.5-4l-3.2 2.5c1.6 3.1 4.9 5.2 8.7 5.2z"
+            />
+            <path
+              fill="#4285F4"
+              d="M21.6 14.2c0-.5-.1-.9-.1-1.3H12v3.9h5.4c-.4 1.2-1.2 2.2-2.2 2.9l2.9 2.4c1.7-1.6 3.5-4.1 3.5-7.9z"
+            />
+          </svg>
+          <span>Google</span>
+        </button>
+
+        <button type="button" class="social-btn" data-provider="GitHub" aria-label="Continue with GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 2C6.48 2 2 6.58 2 12.23c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.49 0-.24-.01-.89-.01-1.74-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.62.07-.62 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.38 9.38 0 0112 6.84c.85 0 1.71.12 2.51.35 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.8-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.47-.01 2.81 0 .27.18.6.69.49A10.22 10.22 0 0022 12.23C22 6.58 17.52 2 12 2z"
+            />
+          </svg>
+          <span>GitHub</span>
+        </button>
+
+        <button type="button" class="social-btn" data-provider="Apple" aria-label="Continue with Apple">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path
+              d="M16.36 12.76c-.02-2.25 1.84-3.34 1.92-3.39-1.05-1.53-2.68-1.74-3.26-1.77-1.37-.14-2.7.82-3.4.82-.71 0-1.79-.8-2.95-.78-1.5.02-2.9.88-3.67 2.23-1.58 2.74-.4 6.79 1.12 9.01.76 1.09 1.64 2.31 2.8 2.27 1.14-.05 1.57-.73 2.94-.73 1.37 0 1.76.73 2.95.71 1.22-.02 1.99-1.1 2.73-2.2.88-1.27 1.23-2.51 1.25-2.57-.03-.01-2.4-.92-2.43-3.6zM14.12 6.13c.61-.75 1.03-1.78.92-2.82-.89.04-1.99.6-2.63 1.34-.56.65-1.06 1.71-.93 2.72 1 .08 2.02-.5 2.64-1.24z"
+            />
+          </svg>
+          <span>Apple</span>
+        </button>
+      </div>
+
+      <!-- Footer Switch Prompt -->
+      <p class="switch-prompt" id="switch-prompt">
+        Don't have an account?
+        <button type="button" class="text-link strong" id="switch-mode-link">
+          Sign up free
+        </button>
+      </p>
+    </section>
+  </main>
+
+  <!-- Forgot Password Glass Modal -->
+  <div class="modal-backdrop" id="forgot-modal" hidden aria-hidden="true">
+    <div
+      class="glass-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+    >
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M6 6l12 12M18 6L6 18" stroke-linecap="round" />
+        </svg>
+      </button>
+      <h2 id="modal-title">Reset password</h2>
+      <p class="modal-desc">
+        Enter the email linked to your account and we'll send a reset link.
+      </p>
+      <form id="forgot-form" novalidate>
+        <div class="input-group">
+          <label for="reset-email" class="input-label">Email address</label>
+          <div class="input-wrapper">
+            <span class="input-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <rect x="3" y="5" width="18" height="14" rx="3" />
+                <path d="M3 7l9 6 9-6" />
+              </svg>
+            </span>
+            <input
+              type="email"
+              id="reset-email"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            />
+          </div>
+          <span class="error-msg" id="reset-email-error" aria-live="polite"></span>
+        </div>
+        <button type="submit" class="submit-btn">
+          <span class="btn-text">Send Reset Link</span>
+          <span class="btn-spinner" aria-hidden="true"></span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
